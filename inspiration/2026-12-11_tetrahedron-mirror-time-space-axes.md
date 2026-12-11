@@ -12,6 +12,7 @@ status: draft
 - **記録日**：2026-12-11
 - **一次着想**：中谷まり亜（Maria Nakatani）
 - **補助整理**：Claude（数学・物理学・分子生物学との照合）
+- **担当AI**：Claude Opus 5.5（claude.ai、2026-12-11の対話）
 - **位置づけ**：著者の一次記録とAIの補助整理を分けた研究メモ。鏡面構造の論文、博士シリーズ、Research Sketchの素材。CDM公式原典の確定定義は変更しない。
 - **関連**：[論文構想メモ｜境界膜の対称性](../projects/paper-concept-boundary-membrane-symmetry-20261210.md)（5-2節に同日午前の超立方体・両眼融合の観測を記録済み）
 
