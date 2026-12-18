@@ -1,6 +1,5 @@
 ---
 title: note公開記事一覧
-github_slug: note-articles
 category: アーカイブ
 tags: [アーカイブ, 意識の次元マッピング]
 created: 2026-11-21

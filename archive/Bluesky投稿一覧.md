@@ -1,6 +1,5 @@
 ---
 title: Bluesky投稿一覧
-github_slug: bluesky-posts
 category: アーカイブ
 tags: [アーカイブ, 意識の次元マッピング]
 created: 2026-11-21

@@ -15,10 +15,10 @@ status: published
 
 | 媒体 | 件数 | 期間 | 一覧 | データ |
 | --- | --- | --- | --- | --- |
-| note | 395本 | 2024-06-22〜2026-09-09 | [note-articles.md](note-articles.md) | [note-articles.csv](note-articles.csv) |
-| Substack | 91本 | 2026-01-02〜2026-11-19 | [substack-posts.md](substack-posts.md) | [substack-posts.csv](substack-posts.csv) |
-| YouTube | 383本 | 公開日は未収録（表示順で収録） | [youtube-videos.md](youtube-videos.md) | [youtube-videos.csv](youtube-videos.csv) |
-| Bluesky | 545件 | 2026-02-19〜2026-11-21 | [bluesky-posts.md](bluesky-posts.md) | [bluesky-posts.csv](bluesky-posts.csv) |
+| note | 395本 | 2024-06-22〜2026-09-09 | [note公開記事一覧.md](note公開記事一覧.md) | [note-articles.csv](note-articles.csv) |
+| Substack | 91本 | 2026-01-02〜2026-11-19 | [Substack公開記事一覧.md](Substack公開記事一覧.md) | [substack-posts.csv](substack-posts.csv) |
+| YouTube | 383本 | 公開日は未収録（表示順で収録） | [YouTube公開動画一覧.md](YouTube公開動画一覧.md) | [youtube-videos.csv](youtube-videos.csv) |
+| Bluesky | 545件 | 2026-02-19〜2026-11-21 | [Bluesky投稿一覧.md](Bluesky投稿一覧.md) | [bluesky-posts.csv](bluesky-posts.csv) |
 
 ## 取得方法と範囲
 
