@@ -20,7 +20,7 @@
 - [05 変容プロセス](theory/00_索引.md#-05-変容プロセス)（18件）— 観測視座の変化と移行の記録
 - [06 数理表現](theory/00_索引.md#-06-数理表現)（1件）— 圏論・幾何学による記述の試み
 
-関連資料は [記事メモ](articles/)、[対話メモ](dialogue/)、[ひらめき](inspiration/)、[SNSメモ](sns/)、[AIとの共同プロジェクト](projects/ai-joint-projects.md) にあります。[版・研究史と関連資料](theory/00_索引.md#資料の版と研究史)から、旧稿・追記版・同内容の別保存をたどれます。必要な資料はObsidianとGitHubの間で手動コピーします。
+関連資料は [記事メモ](articles/)、[対話メモ](dialogue/)、[ひらめき](inspiration/)、[SNSメモ](sns/)、[AIとの共同プロジェクト](projects/AIとの共同プロジェクト一覧.md) にあります。[版・研究史と関連資料](theory/00_索引.md#資料の版と研究史)から、旧稿・追記版・同内容の別保存をたどれます。必要な資料はObsidianとGitHubの間で手動コピーします。
 
 ## 📂 理論フォルダ 索引（ファイル名＝日本語）
 
@@ -61,7 +61,7 @@
 
 ## 🤝 AIとの共同プロジェクト
 
-CDM Bot、CDMの数理表現、圏論絵本など、AIと一緒に進めているプロジェクトの一覧：[projects/ai-joint-projects.md](projects/ai-joint-projects.md)
+CDM Bot、CDMの数理表現、圏論絵本など、AIと一緒に進めているプロジェクトの一覧：[projects/AIとの共同プロジェクト一覧.md](projects/AIとの共同プロジェクト一覧.md)
 
 ---
 

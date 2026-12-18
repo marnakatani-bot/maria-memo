@@ -1,6 +1,5 @@
 ---
 title: Substack公開記事一覧
-github_slug: substack-posts
 category: アーカイブ
 tags: [アーカイブ, 意識の次元マッピング]
 created: 2026-11-21
