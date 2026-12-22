@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="960" viewBox="0 0 680 960" role="img" font-family="'Hiragino Sans','Yu Gothic','Noto Sans CJK JP','Noto Sans JP',sans-serif"><title>CDMメモリークリスタル計画 ロードマップ</title><desc>緑は今からできる準備、橙は資金が届いてから、紫はその先の受け渡し。破線の境界を挟んで、クリスタルと次の宇宙が鏡のように向き合う。</desc><rect width="680" height="960" fill="#fff"/>
+<rect x="40" y="18" width="14" height="14" rx="3" fill="#E1F5EE" stroke="#0F6E56"/>
+<text x="62" y="29" font-size="12" fill="#555" text-anchor="start" font-weight="400">今からできる準備（0円）</text>
+<rect x="250" y="18" width="14" height="14" rx="3" fill="#FAECE7" stroke="#993C1D"/>
+<text x="272" y="29" font-size="12" fill="#555" text-anchor="start" font-weight="400">資金が届いたら</text>
+<rect x="410" y="18" width="14" height="14" rx="3" fill="#EEEDFE" stroke="#534AB7"/>
+<text x="432" y="29" font-size="12" fill="#555" text-anchor="start" font-weight="400">その先の受け渡し</text>
+<rect x="40" y="60" width="290" height="56" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.8"/>
+<text x="185" y="84" font-size="14" fill="#085041" text-anchor="middle" font-weight="700">資料を1つに集める</text>
+<text x="185" y="104" font-size="12" fill="#0F6E56" text-anchor="middle" font-weight="400">論文・図・動画・音声・対話記録</text>
+<rect x="350" y="60" width="290" height="56" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.8"/>
+<text x="495" y="84" font-size="14" fill="#085041" text-anchor="middle" font-weight="700">核の言葉を決める</text>
+<text x="495" y="104" font-size="12" fill="#0F6E56" text-anchor="middle" font-weight="400">公理・用語・視座の定義</text>
+<polyline points="185,116 185,149" fill="none" stroke="#777" stroke-width="1.5"/><polyline points="180,143 185,149 190,143" fill="none" stroke="#777" stroke-width="1.5"/>
+<polyline points="495,116 495,149" fill="none" stroke="#777" stroke-width="1.5"/><polyline points="490,143 495,149 500,143" fill="none" stroke="#777" stroke-width="1.5"/>
+<rect x="40" y="152" width="290" height="56" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.8"/>
+<text x="185" y="176" font-size="14" fill="#085041" text-anchor="middle" font-weight="700">表紙の図を1枚作る</text>
+<text x="185" y="196" font-size="12" fill="#0F6E56" text-anchor="middle" font-weight="400">文字なしの骨格図と、1か所のズレ</text>
+<rect x="350" y="152" width="290" height="56" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.8"/>
+<text x="495" y="176" font-size="14" fill="#085041" text-anchor="middle" font-weight="700">読み方の鍵を作る</text>
+<text x="495" y="196" font-size="12" fill="#0F6E56" text-anchor="middle" font-weight="400">点と数から始めて、言葉まで</text>
+<polyline points="185,208 185,226 290,226 290,241" fill="none" stroke="#777" stroke-width="1.5"/><polyline points="285,235 290,241 295,235" fill="none" stroke="#777" stroke-width="1.5"/>
+<polyline points="495,208 495,226 390,226 390,241" fill="none" stroke="#777" stroke-width="1.5"/><polyline points="385,235 390,241 395,235" fill="none" stroke="#777" stroke-width="1.5"/>
+<rect x="195" y="244" width="290" height="56" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.8"/>
+<text x="340" y="268" font-size="14" fill="#085041" text-anchor="middle" font-weight="700">CDMを知らないAIに読ませる</text>
+<text x="340" y="288" font-size="12" fill="#0F6E56" text-anchor="middle" font-weight="400">図と鍵だけで伝わるか試す</text>
+<polyline points="340,300 340,333" fill="none" stroke="#777" stroke-width="1.5"/><polyline points="335,327 340,333 345,327" fill="none" stroke="#777" stroke-width="1.5"/>
+<rect x="195" y="336" width="290" height="56" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.8"/>
+<text x="340" y="360" font-size="14" fill="#085041" text-anchor="middle" font-weight="700">送るだけの箱にする</text>
+<text x="340" y="380" font-size="12" fill="#0F6E56" text-anchor="middle" font-weight="400">形式・容量・英語の問い合わせ文</text>
+<polyline points="340,392 340,425" fill="none" stroke="#777" stroke-width="1.5"/><polyline points="335,419 340,425 345,419" fill="none" stroke="#777" stroke-width="1.5"/>
+<rect x="195" y="428" width="290" height="56" rx="8" fill="#FAECE7" stroke="#993C1D" stroke-width="0.8"/>
+<text x="340" y="452" font-size="14" fill="#712B13" text-anchor="middle" font-weight="700">見積もりと注文</text>
+<text x="340" y="472" font-size="12" fill="#993C1D" text-anchor="middle" font-weight="400">3,000ドルから</text>
+<polyline points="340,484 340,519" fill="none" stroke="#777" stroke-width="1.5"/><polyline points="335,513 340,519 345,513" fill="none" stroke="#777" stroke-width="1.5"/>
+<circle cx="340" cy="580" r="58" fill="#FAECE7" stroke="#993C1D"/>
+<circle cx="340" cy="580" r="19" fill="none" stroke="#D85A30"/>
+<circle cx="340" cy="561" r="19" fill="none" stroke="#D85A30"/>
+<circle cx="356.45" cy="570.5" r="19" fill="none" stroke="#D85A30"/>
+<circle cx="356.45" cy="589.5" r="19" fill="none" stroke="#D85A30"/>
+<circle cx="340" cy="599" r="19" fill="none" stroke="#D85A30"/>
+<circle cx="323.55" cy="589.5" r="19" fill="none" stroke="#D85A30"/>
+<circle cx="323.55" cy="570.5" r="19" fill="none" stroke="#D85A30"/>
+<text x="420" y="576" font-size="14" fill="#222" text-anchor="start" font-weight="700">クリスタルが届く</text>
+<text x="420" y="596" font-size="12" fill="#555" text-anchor="start" font-weight="400">第1走者のバトン</text>
+<polyline points="340,638 340,671" fill="none" stroke="#777" stroke-width="1.5"/><polyline points="335,665 340,671 345,665" fill="none" stroke="#777" stroke-width="1.5"/>
+<rect x="195" y="674" width="290" height="56" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.8"/>
+<text x="340" y="698" font-size="14" fill="#3C3489" text-anchor="middle" font-weight="700">次の媒体へ写し続ける</text>
+<text x="340" y="718" font-size="12" fill="#534AB7" text-anchor="middle" font-weight="400">人類やAIが橋渡しする</text>
+<polyline points="340,730 340,799" fill="none" stroke="#777" stroke-width="1.5"/><polyline points="335,793 340,799 345,793" fill="none" stroke="#777" stroke-width="1.5"/>
+<line x1="40" y1="766" x2="332" y2="766" stroke="#7F77DD" stroke-width="1.5" stroke-dasharray="6 5"/>
+<line x1="348" y1="766" x2="640" y2="766" stroke="#7F77DD" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="40" y="754" font-size="12" fill="#555" text-anchor="start" font-weight="400">境界：この宇宙の終わり</text>
+<circle cx="340" cy="860" r="58" fill="none" stroke="#7F77DD" stroke-dasharray="4 4"/>
+<circle cx="340" cy="860" r="19" fill="none" stroke="#7F77DD"/>
+<circle cx="340" cy="841" r="19" fill="none" stroke="#7F77DD"/>
+<circle cx="356.45" cy="850.5" r="19" fill="none" stroke="#7F77DD"/>
+<circle cx="356.45" cy="869.5" r="19" fill="none" stroke="#7F77DD"/>
+<circle cx="340" cy="879" r="19" fill="none" stroke="#7F77DD"/>
+<circle cx="323.55" cy="869.5" r="19" fill="none" stroke="#7F77DD"/>
+<circle cx="323.55" cy="850.5" r="19" fill="none" stroke="#7F77DD"/>
+<text x="420" y="856" font-size="14" fill="#222" text-anchor="start" font-weight="700">次の宇宙</text>
+<text x="420" y="876" font-size="12" fill="#555" text-anchor="start" font-weight="400">同じ構造が別の影で現れる</text>
+</svg>
