@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<!-- 作図アニメーション：Claude（Anthropic）作成、2026-12-17。マリアメモへの記録：Claude Opus 5.5、2026-12-27。観測・依頼：中谷まり亜（Maria Nakatani） -->
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>チクタクと正三角形</title>
+<meta name="claude:search" content="辺ABを共有する7つの正多角形（3・4・5・6・8・10・12角形）と外接円を重ねた作図のアニメーション。AとBを支点にした2本の針がメトロノームのように一定のリズムで開いて閉じ、交わる点が正三角形の頂点になる。各多角形の辺の上を色つきの点が回り続ける。">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#e4e4e6;--ink:#1d1f24;--dim:#55596a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:linear-gradient(#e6e6e8,#d6d6d9);color:var(--ink);font:16px/1.6 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+main{max-width:760px;margin:0 auto;padding:14px 14px 28px}
+h1{font-size:clamp(22px,5vw,32px);line-height:1.15;margin:6px 0 4px;text-align:center}
+.en{text-align:center;color:var(--dim);margin:0 0 6px;font-size:14px}
+svg{display:block;width:100%;height:auto;max-height:72vh}
+.f{text-align:center;font:italic 20px/1 "Times New Roman",serif;margin:4px 0 12px}
+.f span{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center}.f span i:first-child{border-bottom:1px solid currentColor;padding:0 4px 2px}
+.beat{display:flex;justify-content:center;gap:28px;font-weight:700;font-size:20px;margin:2px 0 10px}
+.beat b{opacity:.18;transition:opacity .12s}.beat b.on{opacity:1;color:#b3122e}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+button,select{font:inherit;font-size:16px;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid #9a9ca6;background:#f4f4f6;color:var(--ink);cursor:pointer}
+button:focus-visible,select:focus-visible{outline:2px solid #b3122e;outline-offset:2px}
+button.pri{background:#1d1f24;color:#fff;border-color:#1d1f24}
+p.note{color:var(--dim);font-size:14px;margin-top:14px}
+</style></head><body>
+<main>
+<h1>チクタクと正三角形</h1>
+<p class="en">The Generation of the Basic Polygons</p>
+<svg id="sv" viewBox="-222 -398 444 520" aria-label="辺ABを共有する正多角形と、AとBで開閉する2本の針"></svg>
+<div class="f"><i>R<sub>n</sub></i> = <span><i>s</i><i>2 sin(π/<i>n</i>)</i></span></div>
+<div class="beat" aria-hidden="true"><b id="b1">チク</b><b id="b2">タク</b></div>
+<div class="ctl">
+<button id="play" class="pri">一時停止</button>
+<select id="spd" aria-label="テンポ"><option value="0.6">ゆっくり</option><option value="1" selected>ふつう</option><option value="1.6">速く</option></select>
+<button id="snd" aria-pressed="false">音：なし</button>
+</div>
+<p id="err" style="color:#b3122e;font-size:14px;text-align:center"></p>
+<p class="note">AとBを支点にした2本の黒い針は、長さがABと同じです。針が閉じるときに交わる点が正三角形の頂点で、その点は正六角形の中心でもあります。すべての中心は点線の対称軸の上に並びます。</p>
+</main>
+<script>
+window.onerror=(m)=>{const e=document.getElementById('err');if(e)e.textContent='エラー: '+m};
+{
+const NS='http://www.w3.org/2000/svg',sv=document.getElementById('sv'),S=100;
+const P=(x,y)=>[x*S,-y*S];
+const el=(t,a,p=sv)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e};
+const R=n=>1/(2*Math.sin(Math.PI/n)),H=n=>R(n)*Math.cos(Math.PI/n);
+const NS_=[12,10,8,6,5,4,3];
+const COL={3:'#c8283c',4:'#24379a',5:'#1f7a4c',6:'#d8790f',8:'#6b2ea0',10:'#127a80',12:'#9c2860'};
+const verts=n=>{const h=H(n),r=R(n),a0=Math.atan2(-h,-0.5),v=[];for(let k=0;k<=n;k++){const a=a0+k*2*Math.PI/n;v.push(P(r*Math.cos(a),h+r*Math.sin(a)))}return v};
+// big circles
+for(const cx of[-0.5,0.5]){const[x,y]=P(cx,0);el('circle',{cx:x,cy:y,r:S,fill:'none',stroke:'#55575f','stroke-width':1})}
+// axis
+el('line',{x1:0,y1:110,x2:0,y2:-390,stroke:'#8a8c96','stroke-width':1,'stroke-dasharray':'4 5'});
+// hatch pattern
+const defs=el('defs',{});const pat=el('pattern',{id:'ht',width:5,height:5,patternUnits:'userSpaceOnUse',patternTransform:'rotate(45)'},defs);el('line',{x1:0,y1:0,x2:0,y2:5,stroke:'#9a9ca4','stroke-width':1},pat);
+const V={};
+for(const n of NS_){
+ const v=verts(n),[cx,cy]=P(0,H(n));V[n]=v;
+ el('circle',{cx,cy,r:R(n)*S,fill:'none',stroke:COL[n],'stroke-width':1,'stroke-opacity':.75});
+ if([10,5,3].includes(n))el('polygon',{points:v.slice(0,n).map(p=>p.join(',')).join(' '),fill:'url(#ht)','fill-opacity':.55,stroke:'none'});
+ for(let k=0;k<n;k++)el('line',{x1:cx,y1:cy,x2:v[k][0],y2:v[k][1],stroke:COL[n],'stroke-width':.8,'stroke-dasharray':'3 4','stroke-opacity':.6});
+}
+for(const n of NS_){const v=V[n];el('polyline',{points:v.map(p=>p.join(',')).join(' '),fill:'none',stroke:COL[n],'stroke-width':3,'stroke-linejoin':'round'});
+ const[cx,cy]=P(0,H(n));el('circle',{cx,cy,r:3,fill:COL[n]});
+ const t=el('text',{x:cx,y:cy-6,fill:COL[n],'font-size':15,'font-weight':700,'text-anchor':'middle','font-family':'sans-serif'});t.textContent=n}
+// base
+el('line',{x1:-50,y1:0,x2:50,y2:0,stroke:'#1d1f24','stroke-width':3.5});
+for(const[t,x]of[['A',-62],['B',62]]){const e=el('text',{x,y:22,'font-size':17,'font-weight':700,'text-anchor':'middle','font-family':'serif'});e.textContent=t}
+// traced arcs and arms
+const arcA=el('path',{fill:'none',stroke:'#1d1f24','stroke-width':2}),arcB=el('path',{fill:'none',stroke:'#1d1f24','stroke-width':2});
+const armA=el('line',{stroke:'#1d1f24','stroke-width':3,'stroke-linecap':'round'}),armB=el('line',{stroke:'#1d1f24','stroke-width':3,'stroke-linecap':'round'});
+const tipA=el('circle',{r:5,fill:'#d8c34a',stroke:'#1d1f24','stroke-width':1}),tipB=el('circle',{r:5,fill:'#d8c34a',stroke:'#1d1f24','stroke-width':1});
+const dots=NS_.map(n=>({n,e:el('circle',{r:5.5,fill:COL[n],stroke:'#fff','stroke-width':1.2})}));
+const[ax,ay]=P(-0.5,0),[bx,by]=P(0.5,0);
+const LO=12*Math.PI/180,HI=Math.PI; // arm A angle range (math, from +x)
+let t=0,last=performance.now(),paused=false,speed=1,side=0,sound=false,ac=null,minA=HI,maxA=LO;
+const b1=document.getElementById('b1'),b2=document.getElementById('b2');
+const beep=f=>{if(!sound)return;try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.3,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.1);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+.11)}catch(_){}};
+const BEAT=1000;
+function frame(now){const d=now-last;last=now;if(!paused)t+=d*speed;
+ const ph=(t%(2*BEAT))/(2*BEAT); // 0..1
+ const a=(LO+HI)/2+(HI-LO)/2*Math.cos(2*Math.PI*ph); // starts open
+ const pA=[ax+S*Math.cos(a),ay-S*Math.sin(a)],pB=[bx-S*Math.cos(a),by-S*Math.sin(a)];
+ armA.setAttribute('x1',ax);armA.setAttribute('y1',ay);armA.setAttribute('x2',pA[0]);armA.setAttribute('y2',pA[1]);
+ armB.setAttribute('x1',bx);armB.setAttribute('y1',by);armB.setAttribute('x2',pB[0]);armB.setAttribute('y2',pB[1]);
+ tipA.setAttribute('cx',pA[0]);tipA.setAttribute('cy',pA[1]);tipB.setAttribute('cx',pB[0]);tipB.setAttribute('cy',pB[1]);
+ minA=Math.min(minA,a);maxA=Math.max(maxA,a);
+ const arc=(cx,cy,s1,s2,flip)=>{const p=q=>[cx+S*Math.cos(q)*(flip?-1:1),cy-S*Math.sin(q)];const[p1,p2]=[p(s1),p(s2)];return`M${p1[0]} ${p1[1]} A${S} ${S} 0 0 ${flip?1:0} ${p2[0]} ${p2[1]}`};
+ arcA.setAttribute('d',arc(ax,ay,minA,maxA,false));arcB.setAttribute('d',arc(bx,by,minA,maxA,true));
+ const sd=ph<0.5?1:2;if(sd!==side&&!paused){side=sd;b1.classList.toggle('on',sd===1);b2.classList.toggle('on',sd===2);beep(sd===1?1250:900)}
+ for(const o of dots){const v=V[o.n],n=o.n,u=((t/(6*BEAT))%1)*n,k=Math.floor(u),f=u-k;o.e.setAttribute('cx',v[k][0]+(v[k+1][0]-v[k][0])*f);o.e.setAttribute('cy',v[k][1]+(v[k+1][1]-v[k][1])*f)}
+ }
+setInterval(()=>{try{frame(performance.now())}catch(e){document.getElementById('err').textContent='エラー: '+e.message}},30);
+const pl=document.getElementById('play');pl.addEventListener('click',()=>{paused=!paused;pl.textContent=paused?'再生':'一時停止'});
+document.getElementById('spd').addEventListener('change',e=>speed=+e.target.value);
+const sn=document.getElementById('snd');sn.addEventListener('click',()=>{sound=!sound;sn.textContent=sound?'音：あり':'音：なし';sn.setAttribute('aria-pressed',sound);if(sound){try{ac=ac||new AudioContext();ac.resume()}catch(_){}}});
+}
+</script>
+</body></html>
