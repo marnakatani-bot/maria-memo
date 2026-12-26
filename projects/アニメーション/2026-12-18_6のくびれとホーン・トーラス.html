@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<!-- 作図アニメーション：Claude（Anthropic）作成、2026-12-18。マリアメモへの記録：Claude Opus 5.5、2026-12-27。観測・依頼：中谷まり亜（Maria Nakatani） -->
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>6のくびれとホーン・トーラス</title>
+<meta name="claude:search" content="意識の次元マッピングの円錐形の鏡面構造（3〜6と6〜9の円錐が6で接する砂時計形）が、縦断面の直線を弧に曲げ、外側でつなぎ、軸のまわりに回すことで、穴が6の一点に閉じたホーン・トーラスになるまでのアニメーション。最後に二つの円の中心を寄せ、チクタクの図の二つの円（ヴェシカ・ピシス）と正三角形につなげる。">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#1d1f24;--dim:#55596a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:linear-gradient(#e6e6e8,#d6d6d9);color:var(--ink);font:16px/1.6 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+main{max-width:760px;margin:0 auto;padding:14px 14px 28px}
+h1{font-size:clamp(22px,5vw,32px);line-height:1.15;margin:6px 0 4px;text-align:center}
+.en{text-align:center;color:var(--dim);margin:0 0 6px;font-size:14px}
+svg{display:block;width:100%;height:auto;max-height:64vh}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;font-weight:700;font-size:15px;margin:6px 0 4px}
+.chips b{opacity:.22;transition:opacity .15s}.chips b.on{opacity:1;color:#b3122e}
+.cap{text-align:center;margin:4px 0 12px;min-height:3.4em}
+.cap .l1{font-size:clamp(17px,4.2vw,21px);font-weight:700}.cap .l2{color:var(--dim);font-size:15px}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center}
+button,select{font:inherit;font-size:16px;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid #9a9ca6;background:#f4f4f6;color:var(--ink);cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #b3122e;outline-offset:2px}
+button.pri{background:#1d1f24;color:#fff;border-color:#1d1f24}
+input[type=range]{width:100%;max-width:520px;height:44px;accent-color:#b3122e;flex-basis:100%}
+p.note{color:var(--dim);font-size:14px;margin-top:14px}
+</style></head><body>
+<main>
+<h1>6のくびれとホーン・トーラス</h1>
+<p class="en">From the Mirrored Cones to the Horn Torus</p>
+<svg id="sv" viewBox="-240 -207 480 414" aria-label="6で接する上下の円錐が、断面を曲げて回すことでホーン・トーラスになる様子"></svg>
+<div class="chips" id="chips" aria-hidden="true"></div>
+<div class="cap" aria-live="polite"><div class="l1" id="l1"></div><div class="l2" id="l2"></div></div>
+<div class="ctl">
+<button id="play" class="pri">一時停止</button>
+<select id="spd" aria-label="速さ"><option value="0.5">ゆっくり</option><option value="1" selected>ふつう</option><option value="1.6">速く</option></select>
+<input id="pos" type="range" min="0" max="39.9" step="0.1" value="0" aria-label="場面の位置">
+</div>
+<p id="err" style="color:#b3122e;font-size:14px;text-align:center"></p>
+<p class="note">上下の円錐は45°の傾きで描いています。断面の直線は、3の縁・9の縁・6の点を動かさないまま、半径の等しい円の弧へ曲げています。ホーン・トーラスは、管の中心までの距離Rと管の半径rが等しいトーラスで、内側の面は6の点で軸に接します。最後の場面では二つの円の中心どうしの距離を半径と同じにしていて、これは昨日のチクタクの図のAとBの円と同じ配置です。</p>
+</main>
+<script>
+window.onerror=(m)=>{const e=document.getElementById('err');if(e)e.textContent='エラー: '+m};
+// 6のくびれとホーン・トーラス — scene core (shared by the HTML page and the video renderer)
+var CDMH = (function(){
+const PI = Math.PI, TAU = 2*PI, S = 100, TOTAL = 40;
+const COL = {3:'#c8283c',4:'#24379a',5:'#1f7a4c',6:'#d8790f',7:'#6b2ea0',8:'#127a80',9:'#9c2860'};
+const cl = (v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const ease = u=>{u=cl(u);return u*u*(3-2*u)};
+const seg = (t,a,b)=>ease((t-a)/(b-a));
+const lerp = (a,b,u)=>a+(b-a)*u;
+const STAGES = [
+ [0,'円錐','3〜6の円錐と6〜9の円錐が、6で向かい合う','鏡面構造：6がくびれ（接点）'],
+ [6,'断面','軸を通る面で縦に切る','断面は、6で交わる2本の直線'],
+ [9,'曲げる','直線を弧に曲げる','6で軸に接し、上下からすぼまる形'],
+ [13,'閉じる','3の縁と9の縁を、外側の弧でつなぐ','断面は、6で接する二つの円'],
+ [17,'回す','断面を軸のまわりに回す','回した跡が面になる'],
+ [22,'ホーン・トーラス','穴が6の一点に閉じたトーラス','ホーン・トーラス（R＝r）'],
+ [31,'チクタクの円','二つの円の中心をさらに寄せる','交わる2点は、チクタクの正三角形の頂点とその鏡像']
+];
+function state(t){
+ const s = {};
+ s.e = (t<17 ? 24*(1-seg(t,4.5,6.5)) : t<22 ? 24*seg(t,17,22) : t<31 ? 24*(1-seg(t,28,31)) : 18*seg(t,36,38.5))*PI/180;
+ s.yaw = t<6 ? TAU*seg(t,0,6) : (t>=22&&t<31 ? TAU*seg(t,22,31) : (t>=36 ? 0.5*seg(t,36,38.5) : 0));
+ s.b = seg(t,9,12.5); s.o = seg(t,13,16.5);
+ s.sweep = t<17?0:(t<22?PI*seg(t,17,22):(t<31?PI:0));
+ s.sec = t<22 ? seg(t,6,7.5) : (t<31 ? 1-seg(t,22,23.5) : seg(t,31,32)*(1-0.65*seg(t,36,38.5)));
+ s.bold = t<6?0:(t<22?seg(t,6,7):(t<31?1-seg(t,22.5,24):1));
+ s.c = 1-0.5*seg(t,31,33.5);
+ s.lv = 1-seg(t,31,32.5);
+ s.tri = seg(t,33,34)*(1-seg(t,36,37.5));
+ s.ab = seg(t,32.5,33.5)*(1-seg(t,36.5,38));
+ s.g = seg(t,0,0.6)*(1-seg(t,38.8,40));
+ let k=0; for(let i=0;i<STAGES.length;i++) if(t>=STAGES[i][0]) k=i; s.stage=k;
+ return s;
+}
+function inner(f,b,c){ // f: -1 (3の縁) .. 0 (6) .. 1 (9の縁)
+ const th = PI - f*PI/2, ax = c+Math.cos(th), ay = Math.sin(th);
+ return [lerp(Math.abs(f),ax,b), lerp(f,ay,b)];
+}
+function profile(s){
+ const L=[], pin=[];
+ for(let i=0;i<=72;i++) pin.push(inner(-1+2*i/72,s.b,s.c));
+ L.push(pin);
+ if(s.o>0.001){
+  const lo=[],hi=[];
+  for(let i=0;i<=36;i++){const u=i/36*s.o*PI/2;
+   lo.push([s.c+Math.cos(-PI/2+u),Math.sin(-PI/2+u)]);
+   hi.push([s.c+Math.cos(PI/2-u),Math.sin(PI/2-u)]);}
+  L.push(lo,hi);
+ }
+ return L;
+}
+function make(s){
+ const ce=Math.cos(s.e), se=Math.sin(s.e), cy=Math.cos(s.yaw), sy=Math.sin(s.yaw);
+ return (x,y,z)=>{const x1=x*cy+z*sy, z1=-x*sy+z*cy;
+  return [x1*S, -(y*ce - z1*se)*S, z1*ce + y*se];};
+}
+function frame(t){
+ t=((t%TOTAL)+TOTAL)%TOTAL;
+ const s=state(t), P=make(s), B={}, G=s.g;
+ const add=(col,w,a,x1,y1,x2,y2)=>{a=cl(a*G);if(a<0.02)return;const q=Math.round(a*12)/12,k=col+'|'+w+'|'+q;(B[k]=B[k]||[]).push('M'+x1.toFixed(1)+' '+y1.toFixed(1)+'L'+x2.toFixed(1)+' '+y2.toFixed(1));};
+ const df=d=>0.2+0.8*cl((d+2.1)/4.2);
+ const poly3=(pts,col,w,a,depthAmt=1)=>{for(let i=1;i<pts.length;i++){const p=pts[i-1],q=pts[i];const d=(p[2]+q[2])/2;add(col,w,a*(1-depthAmt*(1-df(d))),p[0],p[1],q[0],q[1]);}};
+ const prof=profile(s);
+ const out=[];
+ // axis
+ {const a=P(0,-1.5,0),b=P(0,1.5,0);out.push(`<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}" stroke="#8a8c96" stroke-width="1" stroke-dasharray="4 5" opacity="${(0.9*G).toFixed(2)}"/>`);}
+ // meridians
+ const NM=12;
+ for(let j=0;j<NM;j++){
+  const ph=j*PI/NM;
+  const vis = j===0 ? 0 : cl((1-s.sec) + s.sec*cl((s.sweep-ph)/0.12+1));
+  if(vis<0.02) continue;
+  for(const sign of [1,-1]){const cp=Math.cos(ph)*sign, sp=Math.sin(ph)*sign;
+   for(const L of prof) poly3(L.map(([r,y])=>P(r*cp,y,r*sp)),'#3a3d46',1.1,0.85*vis);}
+ }
+ // section profile (phi = 0 and pi)
+ for(const sign of [1,-1]) for(const L of prof){
+  const pts=L.map(([r,y])=>P(r*sign,y,0));
+  poly3(pts,'#1d1f24',lerp(1.1,3.2,s.bold),lerp(0.85,1,s.bold),1-s.bold);
+ }
+ // rings
+ const ring=(r,y,col,w,a,span)=>{const pts=[];const n=96;
+  for(const base of [0,PI]){const seg_=[];for(let i=0;i<=Math.ceil(n*span/TAU)+1&&span>0.001;i++){const ph=base+Math.min(i*TAU/n,span);seg_.push(P(r*Math.cos(ph),y,r*Math.sin(ph)));}if(seg_.length>1)poly3(seg_,col,w,a);}};
+ const ringFull=(r,y,col,w,a)=>{const pts=[];for(let i=0;i<=96;i++){const ph=i*TAU/96;pts.push(P(r*Math.cos(ph),y,r*Math.sin(ph)));}poly3(pts,col,w,a);};
+ const lvPt={};
+ for(let k=3;k<=9;k++){
+  const [r,y]=inner((k-6)/3,s.b,s.c); lvPt[k]=[r,y];
+  if(k===6) continue;
+  const a=s.lv, w=(k===3||k===9)?2.4:1.8;
+  if(1-s.sec>0.02) ringFull(r,y,COL[k],w,a*(1-s.sec));
+  if(s.sweep>0.001&&s.sec>0.02) ring(r,y,COL[k],w,a*s.sec,s.sweep);
+ }
+ // extra outer parallels
+ if(s.o>0.999) for(const th of [-PI/4,0,PI/4]){const r=s.c+Math.cos(th),y=Math.sin(th);
+  if(1-s.sec>0.02) ringFull(r,y,'#6a6d78',1,0.7*(1-s.sec));
+  if(s.sweep>0.001&&s.sec>0.02) ring(r,y,'#6a6d78',1,0.7*s.sec,s.sweep);}
+ for(const k in B){const [col,w,q]=k.split('|');out.push(`<path d="${B[k].join('')}" fill="none" stroke="${col}" stroke-width="${w}" stroke-opacity="${q}" stroke-linecap="round" stroke-linejoin="round"/>`);}
+ // level dots & labels
+ if(s.lv*G>0.02){
+  for(let k=3;k<=9;k++){const [r,y]=lvPt[k];
+   // rightmost screen point of the ring
+   let best=null;for(let i=0;i<48;i++){const ph=i*TAU/48;const p=P(r*Math.cos(ph),y,r*Math.sin(ph));if(!best||p[0]>best[0])best=p;}
+   if(k===6) best=P(0,0,0);
+   const a=(s.lv*G).toFixed(2);
+   if(k===6){
+    const pulse=0.5+0.5*Math.sin(t*2*PI/2);
+    out.push(`<circle cx="${best[0].toFixed(1)}" cy="${best[1].toFixed(1)}" r="${(10+4*pulse).toFixed(1)}" fill="${COL[6]}" opacity="${(0.18*s.lv*G).toFixed(2)}"/>`);
+    out.push(`<circle cx="${best[0].toFixed(1)}" cy="${best[1].toFixed(1)}" r="5.5" fill="${COL[6]}" stroke="#fff" stroke-width="1.3" opacity="${a}"/>`);
+    out.push(`<text x="${(best[0]+12).toFixed(1)}" y="${(best[1]+6).toFixed(1)}" font-size="17" font-weight="700" fill="${COL[6]}" opacity="${a}" font-family="sans-serif">6</text>`);
+   } else {
+    const sp=P(r,y,0);
+    if(s.sec>0.5){out.push(`<circle cx="${sp[0].toFixed(1)}" cy="${sp[1].toFixed(1)}" r="4" fill="${COL[k]}" stroke="#fff" stroke-width="1" opacity="${a}"/>`);}
+    const lx=best[0]+13, ly=best[1]+(k>6?2:k<6?10:5);
+    out.push(`<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" font-size="15" font-weight="700" fill="${COL[k]}" opacity="${a}" font-family="sans-serif">${k}</text>`);
+   }
+  }
+ }
+ // tick-tock circles: centers A, B and the equilateral triangle
+ if(s.ab*G>0.02){const a=(s.ab*G).toFixed(2);
+  for(const [nm,sx] of [['A',-1],['B',1]]){const p=P(sx*s.c,0,0);
+   out.push(`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="4" fill="#1d1f24" opacity="${a}"/>`);
+   out.push(`<text x="${(p[0]+sx*6).toFixed(1)}" y="${(p[1]+21).toFixed(1)}" text-anchor="middle" font-size="17" font-weight="700" fill="#1d1f24" opacity="${a}" font-family="serif">${nm}</text>`);}
+ }
+ if(s.tri*G>0.02){const a=(s.tri*G).toFixed(2),h=Math.sqrt(Math.max(0,1-s.c*s.c));
+  const A=P(-s.c,0,0),Bp=P(s.c,0,0),C=P(0,h,0),D=P(0,-h,0);
+  const pt=q=>q[0].toFixed(1)+','+q[1].toFixed(1);
+  out.push(`<polygon points="${pt(A)} ${pt(Bp)} ${pt(C)}" fill="#c8283c" fill-opacity="0.12" stroke="#c8283c" stroke-width="2.6" stroke-linejoin="round" opacity="${a}"/>`);
+  out.push(`<polygon points="${pt(A)} ${pt(Bp)} ${pt(D)}" fill="none" stroke="#c8283c" stroke-width="1.6" stroke-dasharray="5 5" stroke-linejoin="round" opacity="${a}"/>`);
+  for(const q of [C,D]) out.push(`<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="6" fill="#d8c34a" stroke="#1d1f24" stroke-width="1" opacity="${a}"/>`);
+ }
+ return {svg:out.join(''), stage:s.stage, s};
+}
+return {frame, STAGES, TOTAL, VIEWBOX:'-240 -207 480 414'};
+})();
+if(typeof module!=='undefined') module.exports=CDMH;
+
+{
+const sv=document.getElementById('sv'),ch=document.getElementById('chips'),l1=document.getElementById('l1'),l2=document.getElementById('l2'),pos=document.getElementById('pos');
+ch.innerHTML=CDMH.STAGES.map(s=>'<b>'+s[1]+'</b>').join('');const cb=[...ch.children];
+let t=0,last=performance.now(),paused=false,speed=1,cur=-1,drag=false;
+function draw(){const f=CDMH.frame(t);sv.innerHTML=f.svg;if(f.stage!==cur){cur=f.stage;cb.forEach((b,i)=>b.classList.toggle('on',i===cur));l1.textContent=CDMH.STAGES[cur][2];l2.textContent=CDMH.STAGES[cur][3];}if(!drag)pos.value=t.toFixed(1);}
+function tick(now){const d=Math.min(100,now-last);last=now;if(!paused&&!drag){t=(t+d/1000*speed)%CDMH.TOTAL;}try{draw()}catch(e){document.getElementById('err').textContent='エラー: '+e.message}requestAnimationFrame(tick)}
+requestAnimationFrame(tick);
+const pl=document.getElementById('play');pl.addEventListener('click',()=>{paused=!paused;pl.textContent=paused?'再生':'一時停止'});
+document.getElementById('spd').addEventListener('change',e=>speed=+e.target.value);
+pos.addEventListener('input',()=>{drag=true;t=+pos.value;draw()});pos.addEventListener('change',()=>{drag=false});
+}
+</script>
+</body></html>
